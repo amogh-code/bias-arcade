@@ -1,0 +1,14 @@
+{
+  "name": "bias-arcade",
+  "version": "1.0.0",
+  "description": "Five small games that catch your thinking errors from your moves.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "npx http-server . -p 4173 -c-1",
+    "test": "node --test test/*.test.js",
+    "calibrate": "node research/calibrate.js",
+    "real": "node research/real-people.js"
+  }
+}

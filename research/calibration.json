@@ -1,0 +1,90 @@
+{
+  "players": 1000,
+  "games": {
+    "due": {
+      "fair": {
+        "sharp": 0.004,
+        "typical": 0.035,
+        "careless": 0.049,
+        "oneButton": 0.01
+      },
+      "worstFalseTrip": 0.049,
+      "typical": {
+        "rate": 0.567,
+        "move": 17
+      },
+      "strong": {
+        "rate": 0.972,
+        "move": 12
+      }
+    },
+    "dust": {
+      "fair": {
+        "sharp": 0.001,
+        "typical": 0.005,
+        "careless": 0.017,
+        "cautious": 0.039
+      },
+      "worstFalseTrip": 0.039,
+      "typical": {
+        "rate": 0.73,
+        "move": 20
+      },
+      "strong": {
+        "rate": 0.995,
+        "move": 11
+      }
+    },
+    "ping": {
+      "fair": {
+        "sharp": 0.002,
+        "typical": 0.018,
+        "careless": 0.038,
+        "lowGuesser": 0.018
+      },
+      "worstFalseTrip": 0.038,
+      "typical": {
+        "rate": 0.85,
+        "move": 8
+      },
+      "strong": {
+        "rate": 0.996,
+        "move": 6
+      }
+    },
+    "mimic": {
+      "fair": {
+        "sharp": 0,
+        "typical": 0.005,
+        "careless": 0.008,
+        "strict": 0.013
+      },
+      "worstFalseTrip": 0.013,
+      "typical": {
+        "rate": 0.667,
+        "move": 20
+      },
+      "strong": {
+        "rate": 0.919,
+        "move": 17
+      }
+    },
+    "home": {
+      "fair": {
+        "sharp": 0,
+        "typical": 0,
+        "careless": 0.025,
+        "bigZones": 0.024
+      },
+      "worstFalseTrip": 0.025,
+      "typical": {
+        "rate": 0.609,
+        "move": 9
+      },
+      "strong": {
+        "rate": 0.992,
+        "move": 6
+      }
+    }
+  }
+}

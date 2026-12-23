@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bias Arcade</title>
+<meta name="description" content="Five small games with a tilt sensor for your thinking. It catches bad bets from your moves, not from a quiz.">
+<meta property="og:title" content="Bias Arcade"><meta property="og:description" content="Five small games with a tilt sensor for your thinking."><meta property="og:image" content="https://amogh-code.github.io/bias-arcade/shots/hall.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2fd0'/%3E%3Cellipse cx='16' cy='14' rx='12' ry='5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M15 7h6l2 8-6 12-5-12z' fill='%23ffd500'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/shrikhand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+<main id="floor">
+  <section class="first" id="first">
+    <div class="rays"></div>
+    <div class="cabinet">
+      <h1>Tilt the<br>machine.</h1>
+      <canvas id="bob" tabindex="0" role="img" aria-label="A brass weight hanging in a steel ring. Drag it, or press the arrow keys."></canvas>
+      <p class="tiltword" aria-hidden="true">Tilt</p>
+    </div>
+    <p class="after" id="after">This one feels a shove. The next five feel a <b>thought</b>.</p>
+    <a class="down" href="#hall" aria-label="To the machines"><span></span></a>
+  </section>
+  <section class="hall" id="hall"></section>
+  <section class="proof">
+    <h2>16 real people, same sensor. It tilted for 14.</h2>
+    <div id="people"></div>
+    <details>
+      <summary>How it works, and what it can’t do</summary>
+      <div class="fold" id="fold"></div>
+    </details>
+  </section>
+  <now-you-know>
+    <p>A bias is a lean, not a slip. It pulls the same way again and again, so your next move can be guessed.</p>
+    <p>On 16 real people’s bets, this sensor guessed 89 in 100 choices before they were made.</p>
+    <p>When planes come home full of holes, armour the places with none.</p>
+  </now-you-know>
+</main>
+<button id="hear" type="button" aria-pressed="true" aria-label="Sound"><i></i><i></i><i></i></button>
+<noscript>The machines need JavaScript.</noscript>
+<script type="module" src="ui/app.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>
