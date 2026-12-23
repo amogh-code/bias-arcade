@@ -1,24 +1,43 @@
 {
   "title": "Bias Arcade",
   "words": "Mind pinball",
+  "play": "play.html",
   "what": [
     "Five small games with a pinball tilt sensor for your thinking. Lean the same wrong way too often and the machine tilts.",
     "It never asks a quiz question. It reads your moves, names the lean, and shows the exact rounds that gave you away.",
     "Then you play a copy of yourself, built from your own moves."
   ],
   "pictures": [
-    { "src": "shots/hall.png", "say": "Machines play themselves until you step in" },
-    { "src": "shots/tilt.png", "say": "Caught betting that a coin was due" },
-    { "src": "shots/ping.png", "say": "Count the dots, ignore the random number" },
-    { "src": "shots/mimic.png", "say": "The scanner beeps. Is it a monster?" },
-    { "src": "shots/home.png", "say": "Where would you put the armour?" },
-    { "src": "shots/twin.png", "say": "The final match, against your own habits" }
+    {
+      "src": "shots/hall.png",
+      "say": "Machines play themselves until you step in"
+    },
+    {
+      "src": "shots/tilt.png",
+      "say": "Caught betting that a coin was due"
+    },
+    {
+      "src": "shots/ping.png",
+      "say": "Count the dots, ignore the random number"
+    },
+    {
+      "src": "shots/mimic.png",
+      "say": "The scanner beeps. Is it a monster?"
+    },
+    {
+      "src": "shots/home.png",
+      "say": "Where would you put the armour?"
+    },
+    {
+      "src": "shots/twin.png",
+      "say": "The final match, against your own habits"
+    }
   ],
   "use": [
-    "Drag the brass weight until it tilts, then scroll to the machines.",
-    "Pick any machine and just play. The sensor stays covered while you do.",
+    "Press Start, then tilt the brass weight. On a phone you can tilt the phone itself.",
+    "Pick any machine and just play. Swipe or tap on a phone, use the arrow keys on a laptop. The sensor stays covered while you do.",
     "If it tilts, watch the rounds that gave you away. Press Uncover it to play again with the sensor showing.",
-    "Finish with Your Twin and try to beat yourself."
+    "Finish with Your Twin, then save a card of how you lean."
   ],
   "built": [
     "The sensor compares two stories after every move: a fair but noisy player, and a leaning one. It tilts when the leaning story explains your moves 20 times better.",
@@ -27,22 +46,58 @@
     "Each machine is drawn like a different old display: split flaps, light bulbs, sonar, pixels and a pen plotter."
   ],
   "stack": [
-    { "name": "JavaScript", "why": "the sensor, the rules and the players, with no libraries in the page" },
-    { "name": "Canvas 2D", "why": "draws the bulbs, sonar, pixels and planes" },
-    { "name": "Web Audio", "why": "makes every sound from scratch" },
-    { "name": "Node.js", "why": "runs the simulated players and the tests" },
-    { "name": "Playwright", "why": "plays every game on laptop and phone sizes" }
+    {
+      "name": "JavaScript",
+      "why": "the sensor, the rules and the players, with no libraries in the page"
+    },
+    {
+      "name": "Canvas 2D",
+      "why": "draws the bulbs, sonar, pixels and planes"
+    },
+    {
+      "name": "Web Audio",
+      "why": "makes every sound from scratch"
+    },
+    {
+      "name": "Node.js",
+      "why": "runs the simulated players and the tests"
+    },
+    {
+      "name": "Playwright",
+      "why": "plays every game on laptop and phone sizes"
+    }
   ],
   "research": [
-    { "text": "Tom, Fox, Trepel and Poldrack (2007), bets by 16 people. Used to check the loss aversion sensor.", "source": "OpenNeuro ds000005", "url": "https://openneuro.org/datasets/ds000005" },
-    { "text": "Studer, Limbrick-Oldfield and Clark (2014), how often people avoid a colour after a run. Used to size the lean in Due.", "source": "PubMed Central", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4515090" },
-    { "text": "Howe and others (2022), how people ignore base rates. Behind the game Mimic.", "source": "Judgment and Decision Making", "url": "https://dlab.sauder.ubc.ca/sjdm/journal/21/210928/jdm210928.html" },
-    { "text": "Casselman, what Abraham Wald really did with the damaged planes. Behind the game Homecoming.", "source": "American Mathematical Society", "url": "https://www.ams.org/samplings/feature-column/fc-2016-06" },
-    { "text": "Morewedge and others (2015), one training game can shrink a bias for months. The reason for playing again with the sensor uncovered.", "source": "Carnegie Mellon University", "url": "https://www.hcii.cmu.edu/news/event/2015/09/debiasing-decisions-improved-decision-making-single-training-intervention" }
+    {
+      "text": "Tom, Fox, Trepel and Poldrack (2007), bets by 16 people. Used to check the loss aversion sensor.",
+      "source": "OpenNeuro ds000005",
+      "url": "https://openneuro.org/datasets/ds000005"
+    },
+    {
+      "text": "Studer, Limbrick-Oldfield and Clark (2014), how often people avoid a colour after a run. Used to size the lean in Due.",
+      "source": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4515090"
+    },
+    {
+      "text": "Howe and others (2022), how people ignore base rates. Behind the game Mimic.",
+      "source": "Judgment and Decision Making",
+      "url": "https://dlab.sauder.ubc.ca/sjdm/journal/21/210928/jdm210928.html"
+    },
+    {
+      "text": "Casselman, what Abraham Wald really did with the damaged planes. Behind the game Homecoming.",
+      "source": "American Mathematical Society",
+      "url": "https://www.ams.org/samplings/feature-column/fc-2016-06"
+    },
+    {
+      "text": "Morewedge and others (2015), one training game can shrink a bias for months. The reason for playing again with the sensor uncovered.",
+      "source": "Carnegie Mellon University",
+      "url": "https://www.hcii.cmu.edu/news/event/2015/09/debiasing-decisions-improved-decision-making-single-training-intervention"
+    }
   ],
   "limits": [
     "Only Double or Dust has been checked on real people. The other four are checked on simulated ones.",
     "A mild lean often slips through one short game, so a machine that never tilts is not proof of a level head.",
-    "A lean in a game may not show up in real life. It is a toy for noticing, not a psychological test."
+    "A lean in a game may not show up in real life. It is a toy for noticing, not a psychological test.",
+    "Nobody has tested whether playing makes you think better."
   ]
 }

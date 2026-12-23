@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Bias Arcade works</title>
+<meta name="description" content="How the tilt sensor works, what it was checked on, and what it cannot tell you.">
+<meta name="author" content="Amogh Sai Krishnan"><meta name="theme-color" content="#1b2fd0">
+<meta property="og:title" content="Bias Arcade"><meta property="og:description" content="How the tilt sensor works, what it was checked on, and what it cannot tell you."><meta property="og:url" content="https://amogh-code.github.io/bias-arcade/"><meta property="og:image" content="https://amogh-code.github.io/bias-arcade/start/card.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2fd0'/%3E%3Cellipse cx='16' cy='14' rx='12' ry='5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M15 7h6l2 8-6 12-5-12z' fill='%23ffd500'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/shrikhand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ui/style.css"><link rel="stylesheet" href="ui/pages.css">
+</head>
+<body class="page howto">
+<main>
+  <nav><a href="./">Bias Arcade</a><a href="play.html#hall">Play</a></nav>
+  <section class="lab">
+    <h1>One slip means nothing. A lean adds up.</h1>
+    <div class="who" id="who"></div>
+    <canvas id="lab" role="img" aria-label="Evidence of a lean after each move, for 20 simulated players. Crossing the top line tilts the machine."></canvas>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="send" id="send"></div>
+  </section>
+
+  <section class="stories">
+    <h2>Two stories race to explain you.</h2>
+    <div class="scale"><i class="fairly">Fair, but noisy</i><b>20 : 1</b><i class="leany">Leaning</i></div>
+    <p>When the leaning story explains your moves 20 times better, the machine tilts.</p>
+  </section>
+
+  <section class="proof">
+    <p class="stamp">Checked on real people</p>
+    <h2>16 people’s bets from 2007. It tilted for 14.</h2>
+    <div id="people"></div>
+    <p class="small">The number is how much one lost point weighed against one won. 1.0 is fair. Double or Dust only.</p>
+    <div class="versus">
+      <figure><figcaption>Moves guessed in advance</figcaption><div style="--v:.89"><b>89%</b> this sensor</div><div class="plain" style="--v:.68"><b>68%</b> guessing their usual answer</div></figure>
+      <figure><figcaption>Typical weight of a loss</figcaption><div style="--v:.82"><b>2.04</b> this sensor</div><div class="plain" style="--v:.77"><b>1.93</b> the published study</div></figure>
+    </div>
+  </section>
+
+  <section class="sim">
+    <p class="stamp">Checked on made-up players only</p>
+    <h2>How often each machine tilts</h2>
+    <div id="rates"></div>
+    <p class="small">1,000 simulated players of each kind. The white bar is a false alarm.</p>
+  </section>
+
+  <section class="cannot">
+    <p class="stamp">Not checked, not proven</p>
+    <h2>What it can’t tell you</h2>
+    <ul>
+      <li>Whether you lean in real life. A game is only a game.</li>
+      <li>That you are free of a bias. A mild lean often slips through.</li>
+      <li>Whether playing makes you think better. We have not tested that.</li>
+      <li>Anything about your mind’s health. It is a toy, not a test.</li>
+    </ul>
+  </section>
+
+  <section class="sources">
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://openneuro.org/datasets/ds000005">The 16 people’s bets</a><span>Tom, Fox, Trepel, Poldrack, 2007. Double or Dust</span></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4515090">Avoiding a colour after a run</a><span>Studer, Limbrick-Oldfield, Clark, 2014. Due</span></li>
+      <li><a href="https://dlab.sauder.ubc.ca/sjdm/journal/21/210928/jdm210928.html">Ignoring how rare a thing is</a><span>Howe and others, 2022. Mimic</span></li>
+      <li><a href="https://www.ams.org/samplings/feature-column/fc-2016-06">Wald and the missing planes</a><span>Casselman. Homecoming</span></li>
+      <li><a href="https://www.hcii.cmu.edu/news/event/2015/09/debiasing-decisions-improved-decision-making-single-training-intervention">One game can shrink a bias</a><span>Morewedge and others, 2015. A different game, not this one</span></li>
+      <li><a href="https://github.com/amogh-code/bias-arcade">All the code and data</a><span>Run every check yourself</span></li>
+    </ul>
+  </section>
+  <footer class="again"><div class="rays"></div><h2>Now try not to lean.</h2><a class="key start" href="play.html#hall" data-touch><span class="cap">Play</span></a></footer>
+</main>
+<script type="module" src="ui/how.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

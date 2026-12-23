@@ -15,7 +15,7 @@ export function mount(root, { sound }) {
   const lock = on => { flip.disabled = keep.disabled = on; }; lock(true);
 
   const heat = new Float32Array(W * H), goal = new Float32Array(W * H), turn = new Weight(0, { pull: 30, drag: 5 });
-  let trial = null, mode = 'idle', since = 0, grains = [], face = 1, dull = null;
+  let shown = null, trial = null, mode = 'idle', since = 0, grains = [], face = 1, dull = null;
   const write = (text, x, y, size, v = 1) => { for (const ch of text) { rows(ch).forEach((bits, r) => { for (let c = 0; c < 5; c++) if (bits >> (4 - c) & 1) { p.fillStyle = `rgba(255,255,255,${v})`; p.fillRect(x + c * size, y + r * size, size, size); } }); x += 6 * size; } };
   const wide = (text, size) => text.length * 6 * size - size;
   function coin(cx, cy, r, spin, v = 1) {
@@ -57,15 +57,19 @@ export function mount(root, { sound }) {
     Object.assign(s, { q, ox, oy });
   };
   s.onfit = spread; spread();
+  // On show in the hall, next to four other machines, the wall refreshes every second frame.
+  const calmly = !!root.closest('.tile'); let skip = false, owed = 0;
   const stop = each((dt, t) => {
+    if (calmly) { skip = !skip; owed += dt; if (skip) return; dt = Math.min(0.04, owed); owed = 0; }
     turn.step(dt);
     if (mode === 'dust') for (const q of grains) { if ((q.wait -= dt) > 0) continue; q.vy += 60 * dt; q.x += q.vx * dt; q.y += q.vy * dt; if (q.y > H - 1) { q.y = H - 1; q.vy *= -0.3; q.vx *= 0.8; q.a = Math.max(0, q.a - dt * 1.3); } }
     compose(t);
     const d = p.getImageData(0, 0, W, H).data, g = s.g, { q, ox, oy } = s;
-    g.clearRect(0, 0, s.w, s.h); g.drawImage(dull, 0, 0, s.w, s.h);
     // Bulbs warm quickly and cool slowly.
-    const levels = [[], [], [], []];
-    for (let i = 0; i < W * H; i++) { goal[i] = d[i * 4 + 3] / 255; heat[i] += (goal[i] - heat[i]) * Math.min(1, dt * (goal[i] > heat[i] ? 30 : 11)); if (heat[i] > 0.06) levels[Math.min(3, Math.floor(heat[i] * 4))].push(i); }
+    const levels = [[], [], [], []]; let mark = 0;
+    for (let i = 0; i < W * H; i++) { goal[i] = d[i * 4 + 3] / 255; heat[i] += (goal[i] - heat[i]) * Math.min(1, dt * (goal[i] > heat[i] ? 30 : 11)); if (heat[i] > 0.06) { const l = Math.min(3, Math.floor(heat[i] * 4)); levels[l].push(i); mark = (Math.imul(mark, 31) + i * 4 + l) | 0; } }
+    if (mark === shown && !s.fresh) return; // nothing changed on the wall
+    shown = mark; s.fresh = false; g.clearRect(0, 0, s.w, s.h); g.drawImage(dull, 0, 0, s.w, s.h);
     const paint = (list, r, color) => { g.fillStyle = color; g.beginPath(); for (const i of list) { const x = ox + (i % W + 0.5) * q, y = oy + (Math.floor(i / W) + 0.5) * q; g.moveTo(x + r, y); g.arc(x, y, r, 0, 7); } g.fill(); };
     paint(levels[3], q * 0.78, 'rgba(255,214,60,.2)');
     paint(levels[0], q * 0.36, '#8f3a22'); paint(levels[1], q * 0.38, '#d98a2b'); paint(levels[2], q * 0.41, '#ffd040'); paint(levels[3], q * 0.44, '#fff4b8');

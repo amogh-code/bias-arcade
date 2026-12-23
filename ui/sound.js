@@ -1,7 +1,7 @@
 // Every sound is made here, from oscillators and noise. No recordings.
 let ctx = null, out = null, noise = null;
-let on = true;
-try { on = localStorage.getItem('bias-arcade:sound') !== 'off'; } catch { /* private mode */ }
+let on = false; // quiet until someone asks for sound
+try { on = localStorage.getItem('bias-arcade:sound') === 'on'; } catch { /* private mode */ }
 
 function ready() {
   if (!on) return false;

@@ -37,12 +37,13 @@ Each game describes a player with a few numbers: one for the bias, the rest for 
 
 - Only Double or Dust is checked on real people. The other four are checked on simulated ones.
 - A mild lean often slips through one short game.
+- Nobody has tested whether playing makes you think better.
 - A lean in a game may not show up in real life. This is a toy for noticing, not a psychological test.
 
 ## Run it
 
 ```
-npm start      # http://localhost:4173
+npm start      # http://localhost:4173  (index.html is the start page, play.html the arcade, how.html the method)
 npm test
 ```
 
