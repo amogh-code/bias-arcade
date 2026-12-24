@@ -1,6 +1,9 @@
 {
   "title": "Bias Arcade",
   "words": "Mind pinball",
+  "line": "Play five small games that tilt like a pinball machine when your thinking does.",
+  "section": "mind",
+  "wow": 2,
   "play": "play.html",
   "what": [
     "Five small games with a pinball tilt sensor for your thinking. Lean the same wrong way too often and the machine tilts.",
