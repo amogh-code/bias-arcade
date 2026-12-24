@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Bias Arcade exists</title>
+<meta name="description" content="A quiz asks what you think. We watch what you do. Our take, and what the arcade cannot do.">
+<meta name="author" content="Amogh Sai Krishnan"><meta name="theme-color" content="#1b2fd0">
+<meta property="og:title" content="Bias Arcade"><meta property="og:description" content="A quiz asks what you think. We watch what you do. Our take, and what the arcade cannot do."><meta property="og:url" content="https://amogh-code.github.io/bias-arcade/"><meta property="og:image" content="https://amogh-code.github.io/bias-arcade/start/card.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2fd0'/%3E%3Cellipse cx='16' cy='14' rx='12' ry='5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M15 7h6l2 8-6 12-5-12z' fill='%23ffd500'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/shrikhand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ui/style.css"><link rel="stylesheet" href="ui/pages.css">
+</head>
+<body class="page p-why">
+<nav class="lanes" id="lanes" aria-label="Pages"><a href="./">Home</a><a href="product.html">The games</a><a href="about.html" aria-current="page">Why</a><a href="made.html">Inside</a><a class="shoot" href="play.html">Start</a></nav>
+<div class="go slim"><a class="key start" href="play.html" data-touch><span class="cap">Start</span></a><button class="more" id="menu" type="button" aria-expanded="false" aria-controls="lanes" aria-label="Pages"><i></i><i></i><i></i></button></div>
+<main>
+  <section class="versusq">
+    <h1>A quiz asks what you think. We watch what you do.</h1>
+    <div class="split">
+      <div class="quiz"><p>Are you biased?</p><button type="button" id="yes" data-touch><i></i>Yes</button><button type="button" id="no" data-touch><i></i>No</button><small id="heard" aria-live="polite">Go on, tick one.</small></div>
+      <div class="game"><canvas id="lean" aria-hidden="true"></canvas><b class="shout" aria-hidden="true">Tilt</b></div>
+    </div>
+  </section>
+
+  <section class="because"><p class="ourtake">Our take</p><h2>Reading about a bias is easy. Catching yourself isn’t.</h2><p>So we built a place to get caught, where it costs you nothing but points.</p></section>
+
+  <section class="tally" id="limits">
+    <h2>What it can’t do</h2>
+    <ul>
+      <li><b data-n="0">000</b><span>tests with strangers so far</span></li>
+      <li><b data-n="0">000</b><span>studies show it makes you think better</span></li>
+      <li><b data-n="1">001</b><span>game of five checked on real people’s bets</span></li>
+      <li><b data-n="0">000</b><span>diagnoses. It is a toy, not a test</span></li>
+    </ul>
+    <p>“It never tilted” doesn’t mean you’re free of a bias. A mild lean often slips through one short game.</p>
+  </section>
+  <footer class="again"><div class="rays"></div><h2>See for yourself.</h2><a class="key start" href="play.html" data-touch><span class="cap">Start</span></a></footer>
+</main>
+<script type="module" src="ui/nav.js"></script>
+<script type="module" src="ui/about.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

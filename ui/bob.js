@@ -1,6 +1,15 @@
 // The tilt sensor itself: a brass bob on a rod, hanging through a steel ring.
 import { Weight, each, surface, clamp } from './kit.js';
 
+// The brass weight on its own, hanging from 0, 0.
+export function brass(g, r) {
+  const cone = () => { g.beginPath(); g.moveTo(-r * 0.35, -r * 1.05); g.lineTo(r * 0.35, -r * 1.05); g.quadraticCurveTo(r * 1.1, -r * 0.7, r, 0); g.lineTo(0, r * 2.15); g.lineTo(-r, 0); g.quadraticCurveTo(-r * 1.1, -r * 0.7, -r * 0.35, -r * 1.05); g.closePath(); };
+  cone(); g.fillStyle = '#f0b92b'; g.fill(); g.save(); g.clip();
+  g.fillStyle = '#a86a10'; g.beginPath(); g.moveTo(r * 0.25, -r * 1.3); g.lineTo(r * 1.4, -r * 1.3); g.lineTo(r * 1.4, r * 2.4); g.lineTo(0, r * 2.2); g.closePath(); g.fill();
+  g.fillStyle = '#fff3b0'; g.beginPath(); g.moveTo(-r * 0.62, -r * 0.75); g.lineTo(-r * 0.4, -r * 0.85); g.lineTo(-r * 0.12, r * 1.3); g.lineTo(-r * 0.28, r * 1.2); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(80,40,0,.35)'; g.fillRect(-r * 1.2, -r * 0.08, r * 2.4, r * 0.12); g.restore();
+}
+
 export function drawBob(g, { x, y, size, ax, ay, hot = 0, lid = 0, high = 2.6, ink = '#0a0a18' }) {
   // The rod hangs from far above, so the bob slides around the ring's middle.
   const R = size, bx = x + ax * R * 0.62, by = y + ay * R * 0.2, flat = 0.34, r = R * 0.3;
@@ -15,11 +24,7 @@ export function drawBob(g, { x, y, size, ax, ay, hot = 0, lid = 0, high = 2.6, i
   // Brass cone: a base, a shadow plane, a light edge.
   const lean = ax * 0.3;
   g.translate(bx, by); g.rotate(-lean);
-  const cone = () => { g.beginPath(); g.moveTo(-r * 0.35, -r * 1.05); g.lineTo(r * 0.35, -r * 1.05); g.quadraticCurveTo(r * 1.1, -r * 0.7, r, 0); g.lineTo(0, r * 2.15); g.lineTo(-r, 0); g.quadraticCurveTo(-r * 1.1, -r * 0.7, -r * 0.35, -r * 1.05); g.closePath(); };
-  cone(); g.fillStyle = '#f0b92b'; g.fill(); g.save(); g.clip();
-  g.fillStyle = '#a86a10'; g.beginPath(); g.moveTo(r * 0.25, -r * 1.3); g.lineTo(r * 1.4, -r * 1.3); g.lineTo(r * 1.4, r * 2.4); g.lineTo(0, r * 2.2); g.closePath(); g.fill();
-  g.fillStyle = '#fff3b0'; g.beginPath(); g.moveTo(-r * 0.62, -r * 0.75); g.lineTo(-r * 0.4, -r * 0.85); g.lineTo(-r * 0.12, r * 1.3); g.lineTo(-r * 0.28, r * 1.2); g.closePath(); g.fill();
-  g.fillStyle = 'rgba(80,40,0,.35)'; g.fillRect(-r * 1.2, -r * 0.08, r * 2.4, r * 0.12); g.restore();
+  brass(g, r);
   g.restore();
   g.save(); g.lineCap = 'round'; ring(true); g.restore();
   if (lid > 0.01) { // a cover plate that slides over the ring while the game is blind

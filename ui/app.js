@@ -162,7 +162,7 @@ async function review({ r, id, game, say, view, sensor, found, called, asked, ba
   if (!stuck && asked >= 4 && called / asked > 0.6) fact(`${called}/${asked}`, 'moves guessed before you made them');
   if (facts.children.length) p.append(facts);
   if (found.tripped || !bare) p.append(el('p', 'rule', say.rule));
-  const row = el('div', 'row'), again = button(bare ? 'Once more' : 'Uncover it', 'again'), next = button('Next machine', 'next'); row.append(again, next); p.append(row);
+  const row = el('div', 'row'), again = button(bare ? 'Once more' : 'Play again', 'again'), next = button('Next machine', 'next'); row.append(again, next); p.append(row);
   again.addEventListener('click', () => playMachine(id, true));
   next.addEventListener('click', () => { const left = games.filter(g => !runs[g.id]); location.hash = left.length ? left[0].id : 'twin'; });
   next.firstChild.textContent = games.some(g => !runs[g.id]) ? 'Next machine' : 'Meet your twin';

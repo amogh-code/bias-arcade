@@ -13,7 +13,8 @@
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="ui/style.css"><link rel="stylesheet" href="ui/pages.css">
 </head>
-<body class="page">
+<body class="page p-home">
+<nav class="lanes" id="lanes" aria-label="Pages"><a href="./" aria-current="page">Home</a><a href="product.html">The games</a><a href="about.html">Why</a><a href="made.html">Inside</a><a class="shoot" href="play.html">Start</a></nav>
 <main>
   <header class="top">
     <div class="rays"></div>
@@ -21,7 +22,7 @@
       <h1>Bias Arcade</h1>
       <p class="line">A bias is your mind leaning the same wrong way, again and again.</p>
       <p class="ours"><b>Our take</b> You can’t feel a lean. A game can.</p>
-      <div class="go"><a class="key start" href="play.html" data-start data-touch><span class="cap">Start</span></a><a class="skip" href="play.html#hall"><span id="back">Been here?</span> Skip to the games</a></div>
+      <div class="go"><a class="key start" href="play.html" data-start data-touch><span class="cap">Start</span></a><a class="skip" href="play.html#hall"><span id="back">Been here?</span> Skip ahead</a><button class="more" id="menu" type="button" aria-expanded="false" aria-controls="lanes" aria-label="Pages"><i></i><i></i><i></i></button></div>
       <ul class="facts3"><li>10 minutes</li><li>Phone or laptop</li><li>No sign-up</li></ul>
     </div>
     <ol class="panes" id="panes">
@@ -38,22 +39,15 @@
     <p class="why" id="why" aria-live="polite">A fair coin picks each number.</p>
   </section>
 
-  <section class="belief"><h2>A quiz asks what you think. We watch what you do.</h2><p>You can name every bias and still lean.</p></section>
-
-  <section class="leave"><div><h2>You leave with your lean.</h2><p>One card to keep, and one rule for every game.</p></div><figure id="card" role="img" aria-label="An example card, showing five games and which way the player leaned in each"></figure></section>
-
-  <section class="good">
-    <h2>Good to know</h2>
-    <ul>
-      <li><b>16</b><span>real people’s bets checked one game</span></li>
-      <li><b>4</b><span>games are only checked on made-up players</span></li>
-      <li><b>0</b><span>proof that it makes you think better. It’s a toy</span></li>
-    </ul>
-    <a class="how" href="how.html">How it works</a>
+  <section class="doors" aria-label="More about it">
+    <a href="product.html"><picture><source media="(max-width:899px)" srcset="pics/home-p.webp"><img src="pics/home.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></picture><b>The games</b><span>What you play, and what you leave with</span></a>
+    <a href="about.html"><canvas id="lean" aria-hidden="true"></canvas><b>Why</b><span>Our take, and what it can’t do</span></a>
+    <a href="made.html"><canvas id="lines" aria-hidden="true"></canvas><b>Inside</b><span>How a machine catches a thought</span></a>
   </section>
 
   <footer class="again"><div class="rays"></div><h2>Ready to be caught?</h2><a class="key start" href="play.html" data-touch><span class="cap">Start</span></a></footer>
 </main>
+<script type="module" src="ui/nav.js"></script>
 <script type="module" src="ui/start.js"></script>
 <script src="https://amogh-code.github.io/signature.js" defer></script>
 </body>

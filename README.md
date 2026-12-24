@@ -43,9 +43,19 @@ Each game describes a player with a few numbers: one for the bias, the rest for 
 ## Run it
 
 ```
-npm start      # http://localhost:4173  (index.html is the start page, play.html the arcade, how.html the method)
-npm test
+npm start               # http://localhost:4173
+npm test                # the rules and the sensor
+node test/pages.mjs     # visits every page at six screen sizes (needs Playwright and npm start)
+node tools/pictures.mjs # plays the games and retakes every screenshot
 ```
+
+| Page | What it is |
+| --- | --- |
+| [Home](https://amogh-code.github.io/bias-arcade/) | what it is, in one screen |
+| [The games](https://amogh-code.github.io/bias-arcade/product.html) | what you play and what you leave with |
+| [Why](https://amogh-code.github.io/bias-arcade/about.html) | our take, and what it can't do |
+| [Inside](https://amogh-code.github.io/bias-arcade/made.html) | how the sensor works, the checks, the trade-offs |
+| [The arcade](https://amogh-code.github.io/bias-arcade/play.html) | the games themselves |
 
 No build step and no libraries in the page. Rules (`games/`) are separate from drawing (`ui/`), so the simulated players play exactly the games you do.
 
